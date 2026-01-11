@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo"><i data-lucide="zap"></i> <span>BLABLA ADMIN</span></div>
+        <nav>
+            <div class="nav-label">Main Menu</div>
+            <button class="nav-btn active" id="btn-user" onclick="switchTab('user')">
+                <i data-lucide="users"></i> Passengers
+            </button>
+            <button class="nav-btn" id="btn-driver" onclick="switchTab('driver')">
+                <i data-lucide="steering-wheel"></i> Drivers
+            </button>
+            <div class="nav-label">System</div>
+            <button class="nav-btn" onclick="showSettings()">
+                <i data-lucide="settings"></i> Settings
+            </button>
+            <button class="nav-btn logout" onclick="logout()">
+                <i data-lucide="log-out"></i> Logout
+            </button>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <header>
+            <div class="header-info">
+                <h1 id="viewTitle">Passenger Management</h1>
+                <p id="viewSubtitle">Viewing all registered passengers</p>
+            </div>
+            <div class="user-profile">
+                <span>Super Admin</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <section class="table-card">
+            <div class="table-header">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Filter by name..." oninput="filterData(this.value)">
+                </div>
+            </div>
+            <table id="adminTable">
+                <thead>
+                    <tr>
+                        <th><i data-lucide="user" size="14"></i> Name</th>
+                        <th><i data-lucide="phone" size="14"></i> Phone</th>
+                        <th><i data-lucide="mail" size="14"></i> Email</th>
+                        <th><i data-lucide="calendar" size="14"></i> Registered</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <div id="modalOverlay" class="overlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
